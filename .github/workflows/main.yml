@@ -1,0 +1,8 @@
+- name: Restore dependencies
+  run: dotnet restore ./DevOpsDemoAPI.sln
+
+- name: Build solution
+  run: dotnet build ./DevOpsDemoAPI.sln --configuration Release --no-restore
+
+- name: Run tests
+  run: dotnet test ./tests/TestProject1/TestProject1.csproj --no-build --verbosity normal
