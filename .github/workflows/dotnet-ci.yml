@@ -1,0 +1,29 @@
+name: .NET Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.x' # change if you're using .NET 7 or 6
+
+    - name: Restore dependencies
+      run: dotnet restore ./DevOpsDemoAPI.sln
+
+    - name: Build solution
+      run: dotnet build ./DevOpsDemoAPI.sln --configuration Release --no-restore
+
+    - name: Run tests
+      run: dotnet test ./tests/TestProject1/TestProject1.csproj --no-build --verbosity normal
